@@ -1,0 +1,14 @@
+services:
+  ollama:
+    image: ollama/ollama:0.5.7
+    container_name: ollama-ai
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+    cpus: 2.0
+    mem_limit: 4g
+
+volumes:
+  ollama_models:
