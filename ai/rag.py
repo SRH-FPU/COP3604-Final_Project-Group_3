@@ -50,7 +50,10 @@ Answer:"""
             "model": "llama3.2:1b",
             "prompt": prompt,
             "stream": False,
-            "options": {"temperature": 0}
+"options": {
+    "temperature": 0,
+    "num_ctx": 2048
+}
         }
     )
 
