@@ -1,0 +1,1 @@
+The Linux command pwd: Displays the current working directory.

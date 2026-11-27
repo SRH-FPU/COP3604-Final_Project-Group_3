@@ -1,0 +1,1 @@
+The Linux command mv: Moves or renames files and directories.

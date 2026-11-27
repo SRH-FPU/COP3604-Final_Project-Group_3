@@ -1,0 +1,1 @@
+The Linux command ls: Lists files and directories.
