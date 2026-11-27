@@ -1,0 +1,1 @@
+Qdrant is a vector database used to store and search embeddings. Ollama runs AI models locally without requiring an external AI service. Our project uses both services to provide AI-generated answers based on stored documents.
