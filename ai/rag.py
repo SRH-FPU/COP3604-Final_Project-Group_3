@@ -1,5 +1,7 @@
 import json
 import urllib.request
+import urllib.error
+import http.client
 import os
 import time
 
@@ -30,7 +32,7 @@ def request(url, data):
     with urllib.request.urlopen(req, timeout=180) as response:
         return json.load(response)
 
-def ask(question):
+def ask_once(question):
     embedding = request(
         OLLAMA_URL + "/api/embeddings",
         {
@@ -119,8 +121,24 @@ Answer:"""
         if AI_DURATION is not None:
             AI_DURATION.observe(time.monotonic() - started)
 
-    return "".join(tokens).strip() + "\\nSource: " + document["source"]
+    return "".join(tokens).strip() + "\nSource: " + document["source"]
 
+
+
+def ask(question):
+    for attempt in range(2):
+        try:
+            return ask_once(question)
+        except (urllib.error.URLError, ConnectionError,
+                TimeoutError, http.client.HTTPException,
+                RuntimeError) as error:
+            if isinstance(error, urllib.error.HTTPError):
+                if error.code not in (502, 503, 504):
+                    raise
+            if attempt == 1:
+                raise
+            print("Temporary AI failure. Retrying in 6 seconds.", flush=True)
+            time.sleep(6)
 
 if __name__ == "__main__":
     question = input("Enter your question: ")
