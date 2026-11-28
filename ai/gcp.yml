@@ -1,0 +1,18 @@
+services:
+  ollama:
+    ports: !reset []
+    volumes:
+      - /mnt/project30/ai20:/root/.ollama
+    networks:
+      - group3-network
+
+  ollama2:
+    ports: !reset []
+    volumes:
+      - /mnt/project30/ai20:/root/.ollama:ro
+    networks:
+      - group3-network
+
+networks:
+  group3-network:
+    external: true

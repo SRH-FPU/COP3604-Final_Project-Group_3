@@ -1,0 +1,5 @@
+services:
+  node-exporter:
+    pid: host
+    volumes:
+      - /:/host:ro,rslave

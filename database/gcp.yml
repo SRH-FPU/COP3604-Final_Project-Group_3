@@ -1,0 +1,11 @@
+services:
+  qdrant:
+    ports: !reset []
+    volumes:
+      - /mnt/project30/data10:/qdrant/storage
+    networks:
+      - group3-network
+
+networks:
+  group3-network:
+    external: true
