@@ -1,0 +1,20 @@
+Fri Nov 27 22:26:31 EST 2026
+Testing 10 concurrent requests
+Request 6: 60.59s - PASS
+Request 8: 62.09s - PASS
+Request 10: 62.09s - PASS
+Request 7: 65.97s - PASS
+Request 4: 68.30s - PASS
+Request 2: 68.30s - PASS
+Request 1: 72.88s - PASS
+Request 5: 72.88s - PASS
+Request 3: 74.34s - PASS
+Request 9: 79.84s - PASS
+
+Test Results
+Successful: 10/10
+Failed: 0/10
+Average latency: 68.73s
+P50 latency: 68.30s
+P95 latency: 79.84s
+Error rate: 0.00%
