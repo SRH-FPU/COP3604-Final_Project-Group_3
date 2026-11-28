@@ -12,6 +12,10 @@ while true; do
             --format '{{if .State.Running}}{{.State.Health.Status}}{{else}}stopped{{end}}' \
             "$container" 2>/dev/null)
 
+        if [ "$status" = "unhealthy" ] || [ "$status" = "stopped" ]; then
+            echo "$(date) Recovering $container"
+            docker restart "$container" >/dev/null 2>&1
+        fi
         if [ "$status" = "healthy" ]; then
             servers="${servers}        server $container:11434 resolve max_fails=1 fail_timeout=10s;"$'\n'
         fi

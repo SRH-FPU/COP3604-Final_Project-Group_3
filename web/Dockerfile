@@ -6,6 +6,8 @@ RUN pip install --no-cache-dir flask==3.1.0 gunicorn==23.0.0 prometheus-flask-ex
 
 COPY web/ /app/web/
 COPY ai/rag.py /app/ai/rag.py
+COPY ai/ingest.py /app/ai/ingest.py
+COPY ai/documents/ /app/ai/documents/
 
 WORKDIR /app/web
 

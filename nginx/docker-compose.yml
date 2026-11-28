@@ -1,0 +1,17 @@
+services:
+  nginx:
+    image: nginx:1.28.0
+    container_name: group3-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    restart: unless-stopped
+    cpus: 0.25
+    mem_limit: 256m
+    networks:
+      - group3-network
+
+networks:
+  group3-network:
+    external: true
