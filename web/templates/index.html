@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Group 3 Linux AI Assistant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 20px;
+        }
+        input {
+            width: 70%;
+            padding: 12px;
+            border-radius: 6px;
+        }
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        #answer {
+            background: #1e293b;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>Linux AI Assistant</h1>
+    <p>COP3604 Final Project - Group 3</p>
+    <p>Ask a question about Linux commands.</p>
+
+    <input id="question" placeholder="What does chmod do?">
+    <button onclick="askAI()">Ask AI</button>
+
+    <div id="answer">Your answer will appear here.</div>
+
+    <p>Web server: {{ hostname }}</p>
+
+    <script>
+        async function askAI() {
+            const question = document.getElementById("question").value;
+            const answer = document.getElementById("answer");
+
+            answer.textContent = "Generating answer...";
+
+            try {
+                const response = await fetch("/ask", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({question: question})
+                });
+
+                const data = await response.json();
+                answer.textContent = data.answer || data.error;
+            } catch {
+                answer.textContent = "Service unavailable.";
+            }
+        }
+    </script>
+</body>
+</html>
