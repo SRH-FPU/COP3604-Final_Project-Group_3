@@ -6,8 +6,10 @@ from flask import Flask, request, render_template, jsonify
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "../ai"))
 
 from rag import ask
+from prometheus_flask_exporter import PrometheusMetrics
 
 app = Flask(__name__)
+metrics = PrometheusMetrics(app)
 
 @app.route("/")
 def home():

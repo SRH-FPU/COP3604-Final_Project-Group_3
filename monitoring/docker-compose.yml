@@ -1,0 +1,35 @@
+services:
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    container_name: group3-prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    restart: unless-stopped
+    cpus: 0.25
+    mem_limit: 256m
+    networks:
+      - group3-network
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    container_name: group3-grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    restart: unless-stopped
+    cpus: 0.25
+    mem_limit: 512m
+    networks:
+      - group3-network
+
+volumes:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  group3-network:
+    external: true
