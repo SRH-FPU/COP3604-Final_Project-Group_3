@@ -40,6 +40,8 @@ docker compose -f web/docker-compose.yml up -d --scale web=3 --wait
 
 echo "Core services started."
 
+mkdir -p nginx/runtime
+cp nginx/nginx.conf nginx/runtime/nginx.conf
 echo "Starting Nginx..."
 docker compose -f nginx/docker-compose.yml up -d
 

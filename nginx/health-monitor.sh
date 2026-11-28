@@ -2,6 +2,15 @@
 
 cd "$(dirname "$0")" || exit 1
 
+if [ -d runtime ]; then
+    cd runtime || exit 1
+fi
+
+CONFIG=/etc/nginx/nginx.conf
+if [ "$(basename "$PWD")" = "runtime" ]; then
+    CONFIG=/etc/nginx/runtime/nginx.conf
+fi
+
 previous=""
 
 while true; do
@@ -47,12 +56,17 @@ updated, count = re.subn(
 if count != 1:
     raise RuntimeError("AI upstream not found")
 
-p.write_text(updated)
+if Path.cwd().name == "runtime":
+    temporary = p.with_suffix(".tmp")
+    temporary.write_text(updated)
+    temporary.replace(p)
+else:
+    p.write_text(updated)
 PY
         then
             sleep 3
-            if docker exec group3-nginx nginx -t &&
-               docker exec group3-nginx nginx -s reload; then
+            if docker exec group3-nginx nginx -t -c "$CONFIG" &&
+               docker exec group3-nginx nginx -s reload -c "$CONFIG"; then
                 previous="$servers"
                 echo "$(date) AI routing updated:"
                 echo "$servers"
