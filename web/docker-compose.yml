@@ -1,0 +1,25 @@
+services:
+  web:
+    image: group3-web:1.0
+    build:
+      context: ..
+      dockerfile: web/Dockerfile
+    environment:
+      OLLAMA_URL: http://ollama-ai:11434
+      QDRANT_URL: http://qdrant-db:6333
+    restart: unless-stopped
+    cpus: 0.25
+    mem_limit: 256m
+    deploy:
+      replicas: 3
+    networks:
+      - group3-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  group3-network:
+    external: true
