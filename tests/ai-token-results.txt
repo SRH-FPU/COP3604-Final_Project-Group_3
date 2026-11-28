@@ -1,0 +1,13 @@
+Test date: 2026-11-27 22:36:25.582086-05:00
+
+Testing replica on port 11434
+Time to first token: 2.43
+Total response time: 9.32
+Tokens generated: 23
+Tokens per second: 3.33
+
+Testing replica on port 11435
+Time to first token: 4.61
+Total response time: 11.44
+Tokens generated: 23
+Tokens per second: 3.37
