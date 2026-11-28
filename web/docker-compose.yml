@@ -5,7 +5,7 @@ services:
       context: ..
       dockerfile: web/Dockerfile
     environment:
-      OLLAMA_URL: http://ollama-ai:11434
+      OLLAMA_URL: http://group3-nginx:8081
       QDRANT_URL: http://qdrant-db:6333
     restart: unless-stopped
     cpus: 0.25
