@@ -6,6 +6,7 @@ services:
       - "127.0.0.1:9090:9090"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
       - prometheus_data:/prometheus
     restart: unless-stopped
     cpus: 0.25
@@ -20,9 +21,25 @@ services:
       - "127.0.0.1:3000:3000"
     volumes:
       - grafana_data:/var/lib/grafana
+      - ./provisioning:/etc/grafana/provisioning:ro
+      - ./dashboards:/var/lib/grafana/dashboards:ro
     restart: unless-stopped
     cpus: 0.25
     mem_limit: 512m
+    networks:
+      - group3-network
+
+
+  node-exporter:
+    image: prom/node-exporter:v1.9.0
+    container_name: group3-node-exporter
+    restart: unless-stopped
+    cpus: 0.25
+    mem_limit: 128m
+    volumes:
+      - /:/host:ro
+    command:
+      - '--path.rootfs=/host'
     networks:
       - group3-network
 

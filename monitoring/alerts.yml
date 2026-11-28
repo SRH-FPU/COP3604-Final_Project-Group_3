@@ -1,0 +1,26 @@
+groups:
+  - name: group3-alerts
+    rules:
+      - alert: WebReplicasBelowMinimum
+        expr: (sum(up{job="web"}) or vector(0)) < 3
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Fewer than three web replicas available"
+
+      - alert: HighCPUUsage
+        expr: 100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle"}[1m]))) > 85
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU usage exceeds 85 percent"
+
+      - alert: HighMemoryUsage
+        expr: 100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) > 85
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Memory usage exceeds 85 percent"
