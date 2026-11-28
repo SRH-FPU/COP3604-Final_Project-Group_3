@@ -1,0 +1,55 @@
+Sat Nov 28 00:05:41 EST 2026
+=== LOW MEMORY TEST ===
+daec8549ab3d23320af5c561ab7808c90731e556e67176b77e46a57c970692c3
+[?25l⠙ [?25h[?25l[2K[1G⠹ [?25h[?25l[2K[1G⠸ [?25h[?25l[2K[1G⠼ [?25h[?25l[2K[1G⠴ [?25h[?25l[2K[1G⠦ [?25h[?25l[2K[1G⠧ [?25h[?25l[2K[1G⠇ [?25h[?25l[?25l[2K[1G[?25h[2K[1G[?25hError: llama runner process has terminated: signal: killed
+=== FAILURE EVIDENCE ===
+OOMKilled=true ExitCode=0
+llm_load_print_meta: n_expert_used    = 0
+llm_load_print_meta: causal attn      = 1
+llm_load_print_meta: pooling type     = 0
+llm_load_print_meta: rope type        = 0
+llm_load_print_meta: rope scaling     = linear
+llm_load_print_meta: freq_base_train  = 500000.0
+llm_load_print_meta: freq_scale_train = 1
+llm_load_print_meta: n_ctx_orig_yarn  = 131072
+llm_load_print_meta: rope_finetuned   = unknown
+llm_load_print_meta: ssm_d_conv       = 0
+llm_load_print_meta: ssm_d_inner      = 0
+llm_load_print_meta: ssm_d_state      = 0
+llm_load_print_meta: ssm_dt_rank      = 0
+llm_load_print_meta: ssm_dt_b_c_rms   = 0
+llm_load_print_meta: model type       = 1B
+llm_load_print_meta: model ftype      = Q8_0
+llm_load_print_meta: model params     = 1.24 B
+llm_load_print_meta: model size       = 1.22 GiB (8.50 BPW) 
+llm_load_print_meta: general.name     = Llama 3.2 1B Instruct
+llm_load_print_meta: BOS token        = 128000 '<|begin_of_text|>'
+llm_load_print_meta: EOS token        = 128009 '<|eot_id|>'
+llm_load_print_meta: EOT token        = 128009 '<|eot_id|>'
+llm_load_print_meta: EOM token        = 128008 '<|eom_id|>'
+llm_load_print_meta: LF token         = 128 'Ä'
+llm_load_print_meta: EOG token        = 128008 '<|eom_id|>'
+llm_load_print_meta: EOG token        = 128009 '<|eot_id|>'
+llm_load_print_meta: max token length = 256
+llm_load_tensors:          CPU model buffer size =  1252.41 MiB
+time=2026-11-28T05:05:47.375Z level=ERROR source=sched.go:455 msg="error loading llama server" error="llama runner process has terminated: signal: killed"
+[GIN] 2026/11/28 - 05:05:47 | 500 |  814.036042ms |       127.0.0.1 | POST     "/api/generate"
+ollama-oom-test
+=== CORRECT MEMORY CONFIGURATION ===
+Memory limit: 4294967296 bytes
+[?25l⠙ [?25h[?25l[2K[1G⠹ [?25h[?25l[2K[1G⠸ [?25h[?25l[2K[1G⠼ [?25h[?25l[2K[1G⠴ [?25h[?25l[2K[1G⠴ [?25h[?25l[?25l[2K[1G[?25h[2K[1G[?25hOK[?25l[?25h.[?25l[?25h[?25l[?25h
+
+=== PRODUCTION CONTAINERS ===
+NAMES                  STATUS
+web-web-3              Up 28 minutes (healthy)
+web-web-1              Up 28 minutes (healthy)
+web-web-2              Up 28 minutes (healthy)
+group3-grafana         Up 38 minutes
+group3-prometheus      Up 39 minutes
+group3-node-exporter   Up 40 minutes
+group3-nginx           Up About an hour
+group3-web-test        Up About an hour
+ollama-ai-2            Up 22 hours (healthy)
+ollama-ai              Up 3 minutes (healthy)
+qdrant-db              Up 24 hours (healthy)
+Sat Nov 28 00:05:49 EST 2026
