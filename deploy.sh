@@ -31,7 +31,7 @@ echo "Building web application..."
 docker compose -f web/docker-compose.yml build
 
 echo "Ingesting documents..."
-docker compose -f web/docker-compose.yml run --rm \
+docker compose -f web/docker-compose.yml run --rm -T --interactive=false \
     -e OLLAMA_URL=http://ollama-ai:11434 \
     web python /app/ai/ingest.py
 
