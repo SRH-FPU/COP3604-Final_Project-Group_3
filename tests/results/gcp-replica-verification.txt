@@ -1,0 +1,99 @@
+=== REQUESTS SERVED BY EACH REPLICA ===
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {
+                    "instance": "172.18.0.5:5000"
+                },
+                "value": [
+                    1795919566.128,
+                    "10216.698512820512"
+                ]
+            },
+            {
+                "metric": {
+                    "instance": "172.18.0.7:5000"
+                },
+                "value": [
+                    1795919566.128,
+                    "11078.098142857141"
+                ]
+            },
+            {
+                "metric": {
+                    "instance": "172.18.0.6:5000"
+                },
+                "value": [
+                    1795919566.128,
+                    "11155.166779487177"
+                ]
+            },
+            {
+                "metric": {
+                    "instance": "172.18.0.14:5000"
+                },
+                "value": [
+                    1795919566.128,
+                    "6569.75"
+                ]
+            },
+            {
+                "metric": {
+                    "instance": "172.18.0.13:5000"
+                },
+                "value": [
+                    1795919566.128,
+                    "6855"
+                ]
+            },
+            {
+                "metric": {
+                    "instance": "172.18.0.12:5000"
+                },
+                "value": [
+                    1795919566.128,
+                    "6528"
+                ]
+            }
+        ]
+    }
+}
+=== AUTOSCALING LOGS ===
+Nov 29 02:30:01 hacaadp-group3 bash[5968]: Sun Nov 29 02:30:01 UTC 2026 CPU: 20% | Replicas: 6
+Nov 29 02:30:14 hacaadp-group3 bash[5968]: Sun Nov 29 02:30:14 UTC 2026 CPU: 20% | Replicas: 6
+Nov 29 02:30:26 hacaadp-group3 bash[5968]: Sun Nov 29 02:30:26 UTC 2026 CPU: 19% | Replicas: 6
+Nov 29 02:30:39 hacaadp-group3 bash[5968]: Sun Nov 29 02:30:39 UTC 2026 CPU: 0% | Replicas: 6
+Nov 29 02:30:39 hacaadp-group3 bash[5968]: Scaling down to 3 replicas
+Nov 29 02:30:39 hacaadp-group3 bash[9722]:  Container web-web-1 Running
+Nov 29 02:30:39 hacaadp-group3 bash[9722]:  Container web-web-2 Running
+Nov 29 02:30:39 hacaadp-group3 bash[9722]:  Container web-web-3 Running
+Nov 29 02:30:39 hacaadp-group3 bash[9722]:  Container web-web-4 Stopping
+Nov 29 02:30:39 hacaadp-group3 bash[9722]:  Container web-web-5 Stopping
+Nov 29 02:30:39 hacaadp-group3 bash[9722]:  Container web-web-6 Stopping
+Nov 29 02:30:40 hacaadp-group3 bash[9722]:  Container web-web-6 Stopped
+Nov 29 02:30:40 hacaadp-group3 bash[9722]:  Container web-web-6 Removing
+Nov 29 02:30:40 hacaadp-group3 bash[9722]:  Container web-web-6 Removed
+Nov 29 02:30:40 hacaadp-group3 bash[9722]:  Container web-web-4 Stopped
+Nov 29 02:30:40 hacaadp-group3 bash[9722]:  Container web-web-4 Removing
+Nov 29 02:30:40 hacaadp-group3 bash[9722]:  Container web-web-4 Removed
+Nov 29 02:30:41 hacaadp-group3 bash[9722]:  Container web-web-5 Stopped
+Nov 29 02:30:41 hacaadp-group3 bash[9722]:  Container web-web-5 Removing
+Nov 29 02:30:41 hacaadp-group3 bash[9722]:  Container web-web-5 Removed
+Nov 29 02:30:53 hacaadp-group3 bash[5968]: Sun Nov 29 02:30:53 UTC 2026 CPU: 5% | Replicas: 3
+Nov 29 02:31:05 hacaadp-group3 bash[5968]: Sun Nov 29 02:31:05 UTC 2026 CPU: 0% | Replicas: 3
+Nov 29 02:31:17 hacaadp-group3 bash[5968]: Sun Nov 29 02:31:17 UTC 2026 CPU: 0% | Replicas: 3
+Nov 29 02:31:30 hacaadp-group3 bash[5968]: Sun Nov 29 02:31:30 UTC 2026 CPU: 0% | Replicas: 3
+Nov 29 02:31:42 hacaadp-group3 bash[5968]: Sun Nov 29 02:31:42 UTC 2026 CPU: 0% | Replicas: 3
+Nov 29 02:31:54 hacaadp-group3 bash[5968]: Sun Nov 29 02:31:54 UTC 2026 CPU: 3% | Replicas: 3
+Nov 29 02:32:07 hacaadp-group3 bash[5968]: Sun Nov 29 02:32:07 UTC 2026 CPU: 0% | Replicas: 3
+Nov 29 02:32:19 hacaadp-group3 bash[5968]: Sun Nov 29 02:32:19 UTC 2026 CPU: 0% | Replicas: 3
+Nov 29 02:32:32 hacaadp-group3 bash[5968]: Sun Nov 29 02:32:32 UTC 2026 CPU: 0% | Replicas: 3
+Nov 29 02:32:44 hacaadp-group3 bash[5968]: Sun Nov 29 02:32:44 UTC 2026 CPU: 0% | Replicas: 3
+=== CURRENT REPLICAS ===
+NAME        IMAGE                                                                     COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+web-web-1   sha256:5739439c478894646ee4fb0943736f945c3be265c8c1b228c0bb49e3d865a812   "gunicorn --bind 0.0…"   web       10 minutes ago   Up 10 minutes (healthy)   5000/tcp
+web-web-2   sha256:5739439c478894646ee4fb0943736f945c3be265c8c1b228c0bb49e3d865a812   "gunicorn --bind 0.0…"   web       10 minutes ago   Up 10 minutes (healthy)   5000/tcp
+web-web-3   sha256:5739439c478894646ee4fb0943736f945c3be265c8c1b228c0bb49e3d865a812   "gunicorn --bind 0.0…"   web       10 minutes ago   Up 10 minutes (healthy)   5000/tcp

@@ -1,0 +1,55 @@
+Sun Nov 29 02:29:10 UTC 2026
+GCP Web Load Test: 5000 requests, 50 concurrent
+This is ApacheBench, Version 2.3 <$Revision: 1923142 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking localhost (be patient)
+Completed 500 requests
+Completed 1000 requests
+Completed 1500 requests
+Completed 2000 requests
+Completed 2500 requests
+Completed 3000 requests
+Completed 3500 requests
+Completed 4000 requests
+Completed 4500 requests
+Completed 5000 requests
+Finished 5000 requests
+
+
+Server Software:        nginx/1.28.0
+Server Hostname:        localhost
+Server Port:            80
+
+Document Path:          /
+Document Length:        1908 bytes
+
+Concurrency Level:      50
+Time taken for tests:   9.314 seconds
+Complete requests:      5000
+Failed requests:        0
+Total transferred:      10335000 bytes
+HTML transferred:       9540000 bytes
+Requests per second:    536.84 [#/sec] (mean)
+Time per request:       93.137 [ms] (mean)
+Time per request:       1.863 [ms] (mean, across all concurrent requests)
+Transfer rate:          1083.65 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.2      0       3
+Processing:     8   92  41.7     96     294
+Waiting:        5   92  41.7     96     293
+Total:          9   92  41.7     96     294
+
+Percentage of the requests served within a certain time (ms)
+  50%     96
+  66%     97
+  75%     97
+  80%     98
+  90%    106
+  95%    195
+  98%    199
+  99%    200
+ 100%    294 (longest request)

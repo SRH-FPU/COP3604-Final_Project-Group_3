@@ -1,0 +1,89 @@
+Sun Nov 29 02:29:36 UTC 2026
+GCP Sustained Load and Autoscaling Test
+This is ApacheBench, Version 2.3 <$Revision: 1923142 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking localhost (be patient)
+Completed 5000 requests
+Completed 10000 requests
+Completed 15000 requests
+Completed 20000 requests
+Completed 25000 requests
+Completed 30000 requests
+Completed 35000 requests
+Completed 40000 requests
+Completed 45000 requests
+Completed 50000 requests
+Finished 50000 requests
+
+
+Server Software:        nginx/1.28.0
+Server Hostname:        localhost
+Server Port:            80
+
+Document Path:          /
+Document Length:        1908 bytes
+
+Concurrency Level:      50
+Time taken for tests:   58.194 seconds
+Complete requests:      50000
+Failed requests:        0
+Total transferred:      103350000 bytes
+HTML transferred:       95400000 bytes
+Requests per second:    859.19 [#/sec] (mean)
+Time per request:       58.194 [ms] (mean)
+Time per request:       1.164 [ms] (mean, across all concurrent requests)
+Transfer rate:          1734.32 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.2      0       4
+Processing:     2   58  33.6     70     579
+Waiting:        2   57  33.7     69     579
+Total:          2   58  33.6     70     579
+
+Percentage of the requests served within a certain time (ms)
+  50%     70
+  66%     77
+  75%     81
+  80%     85
+  90%     96
+  95%     98
+  98%    102
+  99%    152
+ 100%    579 (longest request)
+=== WEB REPLICAS ===
+NAME        IMAGE                                                                     COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+web-web-1   sha256:5739439c478894646ee4fb0943736f945c3be265c8c1b228c0bb49e3d865a812   "gunicorn --bind 0.0…"   web       7 minutes ago    Up 7 minutes (healthy)    5000/tcp
+web-web-2   sha256:5739439c478894646ee4fb0943736f945c3be265c8c1b228c0bb49e3d865a812   "gunicorn --bind 0.0…"   web       7 minutes ago    Up 7 minutes (healthy)    5000/tcp
+web-web-3   sha256:5739439c478894646ee4fb0943736f945c3be265c8c1b228c0bb49e3d865a812   "gunicorn --bind 0.0…"   web       7 minutes ago    Up 7 minutes (healthy)    5000/tcp
+web-web-4   group3-web:1.0                                                            "gunicorn --bind 0.0…"   web       48 seconds ago   Up 47 seconds (healthy)   5000/tcp
+web-web-5   group3-web:1.0                                                            "gunicorn --bind 0.0…"   web       48 seconds ago   Up 47 seconds (healthy)   5000/tcp
+web-web-6   group3-web:1.0                                                            "gunicorn --bind 0.0…"   web       48 seconds ago   Up 46 seconds (healthy)   5000/tcp
+=== AUTOSCALING LOGS ===
+Nov 29 02:28:45 hacaadp-group3 bash[5968]: Sun Nov 29 02:28:45 UTC 2026 CPU: 5% | Replicas: 3
+Nov 29 02:28:57 hacaadp-group3 bash[5968]: Sun Nov 29 02:28:57 UTC 2026 CPU: 0% | Replicas: 3
+Nov 29 02:29:10 hacaadp-group3 bash[5968]: Sun Nov 29 02:29:10 UTC 2026 CPU: 0% | Replicas: 3
+Nov 29 02:29:22 hacaadp-group3 bash[5968]: Sun Nov 29 02:29:22 UTC 2026 CPU: 0% | Replicas: 3
+Nov 29 02:29:34 hacaadp-group3 bash[5968]: Sun Nov 29 02:29:34 UTC 2026 CPU: 0% | Replicas: 3
+Nov 29 02:29:47 hacaadp-group3 bash[5968]: Sun Nov 29 02:29:47 UTC 2026 CPU: 26% | Replicas: 3
+Nov 29 02:29:47 hacaadp-group3 bash[5968]: Scaling up to 6 replicas
+Nov 29 02:29:47 hacaadp-group3 bash[8790]:  Container web-web-1 Running
+Nov 29 02:29:47 hacaadp-group3 bash[8790]:  Container web-web-2 Running
+Nov 29 02:29:47 hacaadp-group3 bash[8790]:  Container web-web-3 Running
+Nov 29 02:29:47 hacaadp-group3 bash[8790]:  Container web-web-6 Creating
+Nov 29 02:29:47 hacaadp-group3 bash[8790]:  Container web-web-5 Creating
+Nov 29 02:29:47 hacaadp-group3 bash[8790]:  Container web-web-4 Creating
+Nov 29 02:29:47 hacaadp-group3 bash[8790]:  Container web-web-5 Created
+Nov 29 02:29:47 hacaadp-group3 bash[8790]:  Container web-web-4 Created
+Nov 29 02:29:47 hacaadp-group3 bash[8790]:  Container web-web-6 Created
+Nov 29 02:29:47 hacaadp-group3 bash[8790]:  Container web-web-4 Starting
+Nov 29 02:29:48 hacaadp-group3 bash[8790]:  Container web-web-4 Started
+Nov 29 02:29:48 hacaadp-group3 bash[8790]:  Container web-web-5 Starting
+Nov 29 02:29:48 hacaadp-group3 bash[8790]:  Container web-web-5 Started
+Nov 29 02:29:48 hacaadp-group3 bash[8790]:  Container web-web-6 Starting
+Nov 29 02:29:49 hacaadp-group3 bash[8790]:  Container web-web-6 Started
+Nov 29 02:30:01 hacaadp-group3 bash[5968]: Sun Nov 29 02:30:01 UTC 2026 CPU: 20% | Replicas: 6
+Nov 29 02:30:14 hacaadp-group3 bash[5968]: Sun Nov 29 02:30:14 UTC 2026 CPU: 20% | Replicas: 6
+Nov 29 02:30:26 hacaadp-group3 bash[5968]: Sun Nov 29 02:30:26 UTC 2026 CPU: 19% | Replicas: 6
