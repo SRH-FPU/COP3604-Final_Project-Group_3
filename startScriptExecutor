@@ -1,0 +1,6 @@
+#!/bin/bash
+run-parts --regex '\.sh$' /startScripts
+
+# The code above goes in the VM's startup-script field.
+# It executes every script in the /startScripts directory.
+# Scripts in /startScripts have their own checks to avoid executing unnecessary commands.
