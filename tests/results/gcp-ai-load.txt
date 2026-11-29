@@ -1,0 +1,19 @@
+2026-11-29T02:38:11.089656
+
+Concurrency: 1
+P50: 1.72s
+P95: 1.72s
+Error rate: 0.0%
+Successful: 1/1
+
+Concurrency: 5
+P50: 5.94s
+P95: 6.51s
+Error rate: 0.0%
+Successful: 5/5
+
+Concurrency: 10
+P50: 3.20s
+P95: 4.68s
+Error rate: 0.0%
+Successful: 10/10

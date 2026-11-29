@@ -1,0 +1,65 @@
+Sun Nov 29 02:43:12 UTC 2026
+This is ApacheBench, Version 2.3 <$Revision: 1923142 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking localhost (be patient).....done
+
+
+Server Software:        nginx/1.28.0
+Server Hostname:        localhost
+Server Port:            80
+
+Document Path:          /ask
+Document Length:        88 bytes
+
+Concurrency Level:      20
+Time taken for tests:   7.544 seconds
+Complete requests:      20
+Failed requests:        13
+   (Connect: 0, Receive: 0, Length: 13, Exceptions: 0)
+Non-2xx responses:      13
+Total transferred:      5910 bytes
+Total body sent:        3360
+HTML transferred:       2813 bytes
+Requests per second:    2.65 [#/sec] (mean)
+Time per request:       7543.526 [ms] (mean)
+Time per request:       377.176 [ms] (mean, across all concurrent requests)
+Transfer rate:          0.77 [Kbytes/sec] received
+                        0.43 kb/s sent
+                        1.20 kb/s total
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    1   0.4      1       2
+Processing:     2 1982 3001.9      5    6574
+Waiting:        2 1981 3000.3      4    6574
+Total:          3 1983 3002.0      6    6575
+
+Percentage of the requests served within a certain time (ms)
+  50%      6
+  66%    969
+  75%   6215
+  80%   6553
+  90%   6575
+  95%   6575
+  98%   6575
+  99%   6575
+ 100%   6575 (longest request)
+=== HTTP 429 RESPONSES ===
+172.18.0.1 - - [29/Nov/2026:02:43:13 +0000] "POST /ask HTTP/1.0" 429 169 "-" "ApacheBench/2.3"
+172.18.0.1 - - [29/Nov/2026:02:43:13 +0000] "POST /ask HTTP/1.0" 429 169 "-" "ApacheBench/2.3"
+172.18.0.1 - - [29/Nov/2026:02:43:13 +0000] "POST /ask HTTP/1.0" 429 169 "-" "ApacheBench/2.3"
+172.18.0.1 - - [29/Nov/2026:02:43:13 +0000] "POST /ask HTTP/1.0" 429 169 "-" "ApacheBench/2.3"
+172.18.0.1 - - [29/Nov/2026:02:43:13 +0000] "POST /ask HTTP/1.0" 429 169 "-" "ApacheBench/2.3"
+172.18.0.1 - - [29/Nov/2026:02:43:13 +0000] "POST /ask HTTP/1.0" 429 169 "-" "ApacheBench/2.3"
+172.18.0.1 - - [29/Nov/2026:02:43:13 +0000] "POST /ask HTTP/1.0" 429 169 "-" "ApacheBench/2.3"
+172.18.0.1 - - [29/Nov/2026:02:43:13 +0000] "POST /ask HTTP/1.0" 429 169 "-" "ApacheBench/2.3"
+172.18.0.1 - - [29/Nov/2026:02:43:13 +0000] "POST /ask HTTP/1.0" 429 169 "-" "ApacheBench/2.3"
+172.18.0.1 - - [29/Nov/2026:02:43:13 +0000] "POST /ask HTTP/1.0" 429 169 "-" "ApacheBench/2.3"
+172.18.0.1 - - [29/Nov/2026:02:43:13 +0000] "POST /ask HTTP/1.0" 429 169 "-" "ApacheBench/2.3"
+172.18.0.1 - - [29/Nov/2026:02:43:13 +0000] "POST /ask HTTP/1.0" 429 169 "-" "ApacheBench/2.3"
+172.18.0.1 - - [29/Nov/2026:02:43:13 +0000] "POST /ask HTTP/1.0" 429 169 "-" "ApacheBench/2.3"
+=== SERVICE HEALTH ===
+{"status":"healthy"}
+

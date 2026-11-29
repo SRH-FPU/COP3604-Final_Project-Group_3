@@ -1,0 +1,31 @@
+Sun Nov 29 02:50:09 UTC 2026
+=== AI FAILOVER TEST ===
+ollama-ai
+=== REQUEST DURING FAILOVER ===
+{"answer":"chmod changes file permissions.\nSource: chmod.txt","server":"956854dae9c7"}
+{"answer":"mkdir creates a new directory.\nSource: mkdir.txt","server":"0c6071827afd"}
+
+=== WAITING FOR AUTOMATIC RECOVERY ===
+CONTAINER ID   IMAGE                 COMMAND               CREATED       STATUS                        PORTS       NAMES
+0c612c50d910   ollama/ollama:0.5.7   "/bin/ollama serve"   2 hours ago   Up 32 minutes (healthy)       11434/tcp   ollama-ai-2
+251c3f4650f1   ollama/ollama:0.5.7   "/bin/ollama serve"   2 hours ago   Up About a minute (healthy)   11434/tcp   ollama-ai
+=== RECOVERY LOGS ===
+Nov 29 02:26:16 hacaadp-group3 systemd[1]: Started group3-health-monitor.service - Group 3 health-monitor.
+Nov 29 02:26:20 hacaadp-group3 bash[6111]: nginx: the configuration file /etc/nginx/runtime/nginx.conf syntax is ok
+Nov 29 02:26:20 hacaadp-group3 bash[6111]: nginx: configuration file /etc/nginx/runtime/nginx.conf test is successful
+Nov 29 02:26:20 hacaadp-group3 bash[6140]: 2026/11/29 02:26:20 [notice] 37#37: signal process started
+Nov 29 02:26:20 hacaadp-group3 bash[6031]: Sun Nov 29 02:26:20 UTC 2026 AI routing updated:
+Nov 29 02:26:20 hacaadp-group3 bash[6031]:         server ollama-ai:11434 resolve max_fails=1 fail_timeout=10s;
+Nov 29 02:26:20 hacaadp-group3 bash[6031]:         server ollama-ai-2:11434 resolve max_fails=1 fail_timeout=10s;
+Nov 29 02:50:11 hacaadp-group3 bash[6031]: Sun Nov 29 02:50:11 UTC 2026 Recovering ollama-ai
+Nov 29 02:50:15 hacaadp-group3 bash[23986]: nginx: the configuration file /etc/nginx/runtime/nginx.conf syntax is ok
+Nov 29 02:50:15 hacaadp-group3 bash[23986]: nginx: configuration file /etc/nginx/runtime/nginx.conf test is successful
+Nov 29 02:50:15 hacaadp-group3 bash[24013]: 2026/11/29 02:50:15 [notice] 50#50: signal process started
+Nov 29 02:50:15 hacaadp-group3 bash[6031]: Sun Nov 29 02:50:15 UTC 2026 AI routing updated:
+Nov 29 02:50:15 hacaadp-group3 bash[6031]:         server ollama-ai-2:11434 resolve max_fails=1 fail_timeout=10s;
+Nov 29 02:50:29 hacaadp-group3 bash[24250]: nginx: the configuration file /etc/nginx/runtime/nginx.conf syntax is ok
+Nov 29 02:50:29 hacaadp-group3 bash[24250]: nginx: configuration file /etc/nginx/runtime/nginx.conf test is successful
+Nov 29 02:50:29 hacaadp-group3 bash[24278]: 2026/11/29 02:50:29 [notice] 63#63: signal process started
+Nov 29 02:50:29 hacaadp-group3 bash[6031]: Sun Nov 29 02:50:29 UTC 2026 AI routing updated:
+Nov 29 02:50:29 hacaadp-group3 bash[6031]:         server ollama-ai:11434 resolve max_fails=1 fail_timeout=10s;
+Nov 29 02:50:29 hacaadp-group3 bash[6031]:         server ollama-ai-2:11434 resolve max_fails=1 fail_timeout=10s;

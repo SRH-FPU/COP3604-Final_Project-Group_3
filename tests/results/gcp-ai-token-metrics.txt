@@ -1,0 +1,4 @@
+ai_first_token_seconds
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1795919919.064,"0.814667333044351"]}]}}
+ai_tokens_per_second
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1795919919.074,"8.295498055731146"]}]}}
