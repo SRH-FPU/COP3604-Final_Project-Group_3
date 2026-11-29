@@ -1,0 +1,51 @@
+Sun Nov 29 02:53:24 UTC 2026
+=== ALL CONTAINERS ===
+CONTAINER ID   IMAGE                       COMMAND                  CREATED          STATUS                    PORTS                                 NAMES
+956854dae9c7   group3-web:1.0              "gunicorn --bind 0.0…"   18 minutes ago   Up 18 minutes (healthy)   5000/tcp                              web-web-3
+a695e0cc1724   group3-web:1.0              "gunicorn --bind 0.0…"   18 minutes ago   Up 18 minutes (healthy)   5000/tcp                              web-web-1
+0c6071827afd   group3-web:1.0              "gunicorn --bind 0.0…"   18 minutes ago   Up 18 minutes (healthy)   5000/tcp                              web-web-2
+fb945873b63f   prom/prometheus:v3.2.1      "/bin/prometheus --c…"   27 minutes ago   Up 27 minutes             127.0.0.1:9090->9090/tcp              group3-prometheus
+0e06c35690ff   grafana/grafana:11.5.2      "/run.sh"                27 minutes ago   Up 17 minutes             127.0.0.1:3000->3000/tcp              group3-grafana
+9b7fae301199   prom/node-exporter:v1.9.0   "/bin/node_exporter …"   27 minutes ago   Up 27 minutes             9100/tcp                              group3-node-exporter
+2de9e9a6fdd3   nginx:1.28.0                "/docker-entrypoint.…"   30 minutes ago   Up 27 minutes             0.0.0.0:80->80/tcp, [::]:80->80/tcp   group3-nginx
+0c612c50d910   ollama/ollama:0.5.7         "/bin/ollama serve"      2 hours ago      Up 34 minutes (healthy)   11434/tcp                             ollama-ai-2
+251c3f4650f1   ollama/ollama:0.5.7         "/bin/ollama serve"      2 hours ago      Up 3 minutes (healthy)    11434/tcp                             ollama-ai
+7e9336ec4cc6   qdrant/qdrant:v1.12.6       "./entrypoint.sh"        2 hours ago      Up 34 minutes (healthy)   6333-6334/tcp                         qdrant-db
+=== AUTOMATIC SERVICES ===
+active
+active
+=== PERSISTENT STORAGE ===
+Filesystem                    Size  Used Avail Use% Mounted on
+/dev/mapper/project30-ai20     20G  1.5G   18G   9% /mnt/project30/ai20
+/dev/mapper/project30-data10   12G  3.2M   12G   1% /mnt/project30/data10
+  LV     VG        Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  ai20   project30 -wi-ao----  20.00g                                                    
+  data10 project30 -wi-ao---- <12.00g                                                    
+=== MEMORY ===
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       5.0Gi       7.4Gi       2.2Mi       3.5Gi        10Gi
+Swap:             0B          0B          0B
+=== CONTAINER RESOURCE USAGE ===
+CONTAINER ID   NAME                   CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O         PIDS
+956854dae9c7   web-web-3              0.03%     34.98MiB / 256MiB   13.66%    164kB / 812kB     0B / 315kB        5
+a695e0cc1724   web-web-1              0.03%     35.44MiB / 256MiB   13.84%    453kB / 1.11MB    279kB / 315kB     6
+0c6071827afd   web-web-2              0.03%     34.99MiB / 256MiB   13.67%    185kB / 850kB     0B / 315kB        5
+fb945873b63f   group3-prometheus      0.00%     24.68MiB / 256MiB   9.64%     4.66MB / 371kB    8.19kB / 1.6MB    8
+0e06c35690ff   group3-grafana         1.33%     65.54MiB / 512MiB   12.80%    47.3kB / 12.9kB   12MB / 115kB      14
+9b7fae301199   group3-node-exporter   0.00%     8.289MiB / 128MiB   6.48%     79kB / 1.34MB     486kB / 0B        6
+2de9e9a6fdd3   group3-nginx           0.00%     3.797MiB / 256MiB   1.48%     158MB / 162MB     1.05MB / 12.3kB   2
+0c612c50d910   ollama-ai-2            0.00%     2.321GiB / 4GiB     58.01%    39.9kB / 229kB    1.27GB / 0B       26
+251c3f4650f1   ollama-ai              42.29%    1.66GiB / 4GiB      41.50%    866B / 126B       905MB / 0B        17
+7e9336ec4cc6   qdrant-db              0.05%     86.87MiB / 1GiB     8.48%     1.87MB / 106kB    49.7MB / 9.74MB   18
+=== EXPOSED PORTS ===
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                 
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=190,fd=17))              
+LISTEN 0      4096       127.0.0.1:9090      0.0.0.0:*    users:(("docker-proxy",pid=5690,fd=8))                 
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1437,fd=3),("systemd",pid=1,fd=239))
+LISTEN 0      4096         0.0.0.0:80        0.0.0.0:*    users:(("docker-proxy",pid=5333,fd=8))                 
+LISTEN 0      4096       127.0.0.1:3000      0.0.0.0:*    users:(("docker-proxy",pid=13760,fd=8))                
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=190,fd=19))              
+LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=1437,fd=4),("systemd",pid=1,fd=242))
+LISTEN 0      4096            [::]:80           [::]:*    users:(("docker-proxy",pid=5339,fd=8))                 
+=== GIT STATUS ===
+?? tests/results/gcp-final-verification.txt
